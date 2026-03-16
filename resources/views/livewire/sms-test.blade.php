@@ -76,8 +76,8 @@
                           placeholder="Enter your SMS message here..."></textarea>
                 @error('message') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                 <div class="flex justify-between text-xs text-gray-500 mt-1">
-                    <span>Maximum 160 characters</span>
-                    <span>{{ strlen($message) }}/160</span>
+                    <span>{{ strlen($message) > 160 ? ceil(strlen($message) / 160) . ' SMS (' . strlen($message) . ' caractères)' : 'SMS simple' }}</span>
+                    <span class="{{ strlen($message) > 160 ? 'text-orange-500 font-medium' : '' }}">{{ strlen($message) }} caractères</span>
                 </div>
             </div>
 
@@ -203,7 +203,7 @@
         <h4 class="text-sm font-medium text-blue-900 mb-3">💡 Usage Tips</h4>
         <div class="text-sm text-blue-800 space-y-2">
             <div>• <strong>Phone Format:</strong> +253XXXXXXXX, 253XXXXXXXX, or 77XXXXXX</div>
-            <div>• <strong>Message Length:</strong> Keep messages under 160 characters for single SMS</div>
+            <div>• <strong>Message Length:</strong> 160 caractères = 1 SMS, 161–306 = 2 SMS, etc. (chaque SMS supplémentaire est facturé)</div>
             <div>• <strong>Rate Limits:</strong> Each client has a configurable rate limit per minute</div>
             <div>• <strong>Testing:</strong> Use this interface to test before API integration</div>
         </div>
