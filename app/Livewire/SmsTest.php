@@ -49,7 +49,7 @@ class SmsTest extends Component
                     }
                 },
             ],
-            'message' => 'required|string|max:160|min:1',
+            'message' => 'required|string|min:1',
             'client_id' => 'required|exists:clients,id',
             'from' => [
                 'nullable',
