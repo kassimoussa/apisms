@@ -71,7 +71,7 @@
             <!-- Message Content -->
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">Message Content</label>
-                <textarea wire:model="message" rows="4" maxlength="160"
+                <textarea wire:model="message" rows="8"
                           class="w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
                           placeholder="Enter your SMS message here..."></textarea>
                 @error('message') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
