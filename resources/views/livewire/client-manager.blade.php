@@ -314,10 +314,19 @@
                                     <!-- Regenerate API Key -->
                                     <button wire:click="regenerateApiKey({{ $client->id }})"
                                             onclick="return confirm('Êtes-vous sûr ? Cela invalidera la clé API actuelle.')"
-                                            class="inline-flex items-center justify-center w-8 h-8 text-blue-600 hover:text-blue-900 hover:bg-blue-50 rounded-md transition-all duration-150" 
+                                            class="inline-flex items-center justify-center w-8 h-8 text-blue-600 hover:text-blue-900 hover:bg-blue-50 rounded-md transition-all duration-150"
                                             title="Régénérer la clé API">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                        </svg>
+                                    </button>
+
+                                    <!-- Reset Password -->
+                                    <button wire:click="openResetPasswordModal({{ $client->id }})"
+                                            class="inline-flex items-center justify-center w-8 h-8 text-purple-600 hover:text-purple-900 hover:bg-purple-50 rounded-md transition-all duration-150"
+                                            title="Réinitialiser le mot de passe">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
                                         </svg>
                                     </button>
                                 </div>
@@ -352,6 +361,54 @@
         @endif
     </div>
 
+
+    <!-- Reset Password Modal -->
+    @if($showResetPasswordModal)
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50" wire:key="reset-password-modal">
+            <div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-4">
+                <form wire:submit.prevent="resetPassword">
+                    <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                        <h3 class="text-lg font-medium text-gray-900">
+                            🔑 Réinitialiser le mot de passe
+                        </h3>
+                        <button type="button" wire:click="closeResetPasswordModal" class="text-gray-400 hover:text-gray-600">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="px-6 py-4 space-y-4">
+                        <p class="text-sm text-gray-600">
+                            Client : <strong>{{ $resettingClientName }}</strong>
+                        </p>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nouveau mot de passe</label>
+                            <input type="password" wire:model.defer="newPassword" minlength="6" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            @error('newPassword') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Confirmer le mot de passe</label>
+                            <input type="password" wire:model.defer="newPasswordConfirmation" minlength="6" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 border-t border-gray-200 flex justify-end space-x-2">
+                        <button type="button" wire:click="closeResetPasswordModal"
+                                class="px-4 py-2 bg-white border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+                            Annuler
+                        </button>
+                        <button type="submit"
+                                class="px-4 py-2 bg-indigo-600 border border-transparent rounded-md text-sm font-medium text-white hover:bg-indigo-700">
+                            Réinitialiser
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    @endif
 
     <!-- JavaScript for clipboard functionality -->
     <script>

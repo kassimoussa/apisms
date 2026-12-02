@@ -13,6 +13,60 @@ class ClientManager extends Component
     // UI State
     public $revealedKeys = [];
 
+    // Reset password modal
+    public $showResetPasswordModal = false;
+    public $resettingClientId = null;
+    public $resettingClientName = '';
+    public $newPassword = '';
+    public $newPasswordConfirmation = '';
+
+    public function openResetPasswordModal($clientId)
+    {
+        $client = Client::find($clientId);
+        if (!$client) {
+            return;
+        }
+        $this->resettingClientId = $client->id;
+        $this->resettingClientName = $client->name;
+        $this->newPassword = '';
+        $this->newPasswordConfirmation = '';
+        $this->resetErrorBag();
+        $this->showResetPasswordModal = true;
+    }
+
+    public function closeResetPasswordModal()
+    {
+        $this->showResetPasswordModal = false;
+        $this->resettingClientId = null;
+        $this->resettingClientName = '';
+        $this->newPassword = '';
+        $this->newPasswordConfirmation = '';
+        $this->resetErrorBag();
+    }
+
+    public function resetPassword()
+    {
+        $this->validate([
+            'newPassword' => 'required|string|min:6|same:newPasswordConfirmation',
+        ], [
+            'newPassword.required' => 'Le nouveau mot de passe est requis.',
+            'newPassword.min' => 'Le mot de passe doit contenir au moins 6 caractères.',
+            'newPassword.same' => 'La confirmation du mot de passe ne correspond pas.',
+        ]);
+
+        $client = Client::find($this->resettingClientId);
+        if (!$client) {
+            session()->flash('error', "Client introuvable.");
+            $this->closeResetPasswordModal();
+            return;
+        }
+
+        $client->setPassword($this->newPassword);
+        $client->save();
+
+        session()->flash('message', "Mot de passe réinitialisé pour '{$client->name}'.");
+        $this->closeResetPasswordModal();
+    }
 
     public function toggleClient($clientId)
     {
